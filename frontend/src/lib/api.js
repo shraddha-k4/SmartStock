@@ -92,7 +92,7 @@
 
 
 
-//const API_BASE_URL = 'https://smartstock-br7b.onrender.com';
+
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 // Get cookie by name
 function getCookie(name) {
