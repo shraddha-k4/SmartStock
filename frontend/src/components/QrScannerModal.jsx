@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import jsQR from 'jsqr';
 import { Camera, QrCode, X } from 'lucide-react';
-
+//generate qr
 export default function QrScannerModal({ isOpen, onClose, onCodeDetected }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -156,3 +156,5 @@ export default function QrScannerModal({ isOpen, onClose, onCodeDetected }) {
     </div>
   );
 }
+
+
