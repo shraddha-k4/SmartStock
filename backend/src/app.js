@@ -66,9 +66,12 @@ export function createApp() {
   app.use('/api/workforce', workforceRoutes);
   app.use('/api', posReportsRoutes);
 
-  app.use('/api/*', (_req, res) => {
-    res.status(404).json({ error: 'API endpoint not found' });
-  });
+  // app.use('/api/*', (_req, res) => {
+  //   res.status(404).json({ error: 'API endpoint not found' });
+  // });
+  app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found' });
+});
 
   app.use(errorHandler);
 
