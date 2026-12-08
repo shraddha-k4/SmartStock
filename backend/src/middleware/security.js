@@ -27,19 +27,48 @@ export const helmetMiddleware = helmet({
   hsts: env.isProduction ? { maxAge: 31536000, includeSubDomains: true, preload: true } : false,
 });
 
+// export const corsMiddleware = cors({
+//   origin(origin, callback) {
+//     if (!origin) return callback(null, true);
+//     const allowed = env.corsOrigin.split(',').map((s) => s.trim());
+//     if (allowed.includes(origin)) {
+//       return callback(null, true);
+//     }
+//     return callback(new Error('Origin not allowed by CORS policy'));
+//   },
+//   credentials: true,
+//   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+//   allowedHeaders: ['Content-Type', 'X-CSRF-Token'],
+// });
 export const corsMiddleware = cors({
   origin(origin, callback) {
     if (!origin) return callback(null, true);
-    const allowed = env.corsOrigin.split(',').map((s) => s.trim());
+
+    const allowed = env.corsOrigin
+      .split(',')
+      .map((s) => s.trim());
+
     if (allowed.includes(origin)) {
       return callback(null, true);
     }
+
     return callback(new Error('Origin not allowed by CORS policy'));
   },
+
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'X-CSRF-Token'],
+
+  methods: [
+    'GET', 'POST', 'PUT',
+    'PATCH', 'DELETE', 'OPTIONS'
+  ],
+
+  allowedHeaders: [
+    'Content-Type',
+    'X-CSRF-Token',
+    'Authorization'
+  ],
 });
+
 
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -76,15 +105,28 @@ export function sanitizeRequestMiddleware(req, _res, next) {
   next();
 }
 
+// export function issueCsrfCookie(res) {
+//   const token = crypto.randomBytes(32).toString('hex');
+//   res.cookie('csrf_token', token, {
+//     httpOnly: false, // readable by SPA to reflect in X-CSRF-Token header (double-submit pattern)
+//     sameSite: env.isProduction ? 'strict' : 'lax',
+//     secure: env.isProduction,
+//     path: '/',
+//     maxAge: 7 * 24 * 60 * 60 * 1000,
+//   });
+//   return token;
+// }
 export function issueCsrfCookie(res) {
   const token = crypto.randomBytes(32).toString('hex');
+
   res.cookie('csrf_token', token, {
-    httpOnly: false, // readable by SPA to reflect in X-CSRF-Token header (double-submit pattern)
-    sameSite: env.isProduction ? 'strict' : 'lax',
+    httpOnly: false,
+    sameSite: env.isProduction ? 'none' : 'lax',
     secure: env.isProduction,
     path: '/',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
+
   return token;
 }
 

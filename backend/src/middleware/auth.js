@@ -4,27 +4,58 @@ import { Shop } from '../models/Shop.js';
 import { verifyAccessToken } from '../utils/jwt.js';
 import { env } from '../config/env.js';
 
+// export function setAuthCookies(res, { accessToken, refreshToken }) {
+//   const baseCookie = {
+//     httpOnly: true,
+//     sameSite: env.isProduction ? 'strict' : 'lax',
+//     secure: env.isProduction,
+//     path: '/',
+//   };
+//   res.cookie('access_token', accessToken, { ...baseCookie, maxAge: 2 * 60 * 60 * 1000 });
+//   res.cookie('refresh_token', refreshToken, { ...baseCookie, maxAge: 7 * 24 * 60 * 60 * 1000 });
+// }
+
+// export function clearAuthCookies(res) {
+//   const baseCookie = {
+//     httpOnly: true,
+//     sameSite: env.isProduction ? 'strict' : 'lax',
+//     secure: env.isProduction,
+//     path: '/',
+//   };
+//   res.clearCookie('access_token', baseCookie);
+//   res.clearCookie('refresh_token', baseCookie);
+// }
 export function setAuthCookies(res, { accessToken, refreshToken }) {
   const baseCookie = {
     httpOnly: true,
-    sameSite: env.isProduction ? 'strict' : 'lax',
+    sameSite: env.isProduction ? 'none' : 'lax',
     secure: env.isProduction,
     path: '/',
   };
-  res.cookie('access_token', accessToken, { ...baseCookie, maxAge: 2 * 60 * 60 * 1000 });
-  res.cookie('refresh_token', refreshToken, { ...baseCookie, maxAge: 7 * 24 * 60 * 60 * 1000 });
+
+  res.cookie('access_token', accessToken, {
+    ...baseCookie,
+    maxAge: 2 * 60 * 60 * 1000,
+  });
+
+  res.cookie('refresh_token', refreshToken, {
+    ...baseCookie,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
 }
 
 export function clearAuthCookies(res) {
   const baseCookie = {
     httpOnly: true,
-    sameSite: env.isProduction ? 'strict' : 'lax',
+    sameSite: env.isProduction ? 'none' : 'lax',
     secure: env.isProduction,
     path: '/',
   };
+
   res.clearCookie('access_token', baseCookie);
   res.clearCookie('refresh_token', baseCookie);
 }
+
 
 /**
  * Verifies HttpOnly access_token cookie, validates tokenVersion, and attaches req.user.
